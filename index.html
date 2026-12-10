@@ -16,6 +16,7 @@
         <p class="contacto">
             jorge.moreno@pkfbolivia.com | +591 67851204 | Santa Cruz, Bolivia
         </p>
+        <button id="btn-tema">🌙 Cambiar Tema</button>
     </header>
 
     <main>
@@ -101,6 +102,27 @@
                 </li>
             </ul>
         </section>
+        <section id="calculadora">
+            <h2>Calculadora de Promedio</h2>
+            <div class="campos-calculadora">
+                <input type="number" id="nota1" placeholder="Nota 1 (0-100)" min="0" max="100">
+                <input type="number" id="nota2" placeholder="Nota 2 (0-100)" min="0" max="100">
+                <input type="number" id="nota3" placeholder="Nota 3 (0-100)" min="0" max="100">
+            </div>
+            <button id="btn-calcular">Calcular Promedio</button>
+            <p id="resultado-promedio"></p>
+        </section>
+        <section id="contacto-form">
+            <h2>Contacto</h2>
+            <form id="form-contacto" novalidate>
+                <input type="text" id="nombre" placeholder="Tu nombre">
+                <input type="email" id="email" placeholder="Tu correo electrónico">
+                <textarea id="mensaje" rows="4" placeholder="Escribe tu mensaje (mínimo 10 caracteres)..."></textarea>
+                <button type="submit">Enviar</button>
+                <p id="mensaje-error"></p>
+                <p id="mensaje-exito"></p>
+            </form>
+        </section>
     </main>
 
     <footer>
@@ -111,6 +133,7 @@
             <a href="https://www.linkedin.com/in/jorge-armando-moreno-vargas-b238a0175" target="_blank">LinkedIn</a>
         </p>
     </footer>
+    <script src="script.js"></script>
 </body>
 
 </html>

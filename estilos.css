@@ -67,3 +67,142 @@ padding: 20px;
 }
 footer a { color: #93c5fd; text-decoration: none; }
 footer a:hover { text-decoration: underline; }
+/* BOTÓN DE TEMA */
+#btn-tema {
+    margin-top: 15px;
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+#btn-tema:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* FORMULARIO DE CONTACTO */
+#form-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+#form-contacto input,
+#form-contacto textarea {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+#form-contacto button {
+    align-self: flex-start;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1e3a8a;
+    color: white;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+#form-contacto button:hover {
+    background-color: #3b82f6;
+}
+
+#mensaje-error {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+#mensaje-exito {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+/* MODO OSCURO */
+.modo-oscuro {
+    background-color: #1a1a2e;
+    color: #eaeaea;
+}
+
+.modo-oscuro header {
+    background: linear-gradient(135deg, #0f3460, #533483);
+}
+
+.modo-oscuro section {
+    background-color: #16213e;
+    color: #eaeaea;
+}
+
+.modo-oscuro section h2 {
+    color: #93c5fd;
+    border-bottom-color: #533483;
+}
+
+.modo-oscuro section li {
+    border-bottom-color: #2c3e50;
+}
+
+.modo-oscuro .habilidades-tecnicas,
+.modo-oscuro .habilidades-blandas {
+    background-color: #0f172a;
+}
+
+.modo-oscuro #form-contacto input,
+.modo-oscuro #form-contacto textarea {
+    background-color: #0f172a;
+    border-color: #334155;
+    color: #eaeaea;
+}
+
+.modo-oscuro footer {
+    background-color: #0f3460;
+}
+/* CALCULADORA DE PROMEDIO */
+.campos-calculadora {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0 12px;
+}
+
+.campos-calculadora input {
+    flex: 1;
+    min-width: 140px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+#btn-calcular {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1e3a8a;
+    color: white;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+#btn-calcular:hover {
+    background-color: #3b82f6;
+}
+
+#resultado-promedio {
+    margin-top: 12px;
+    font-weight: bold;
+    font-size: 1.05rem;
+}
+
+.modo-oscuro .campos-calculadora input {
+    background-color: #0f172a;
+    border-color: #334155;
+    color: #eaeaea;
