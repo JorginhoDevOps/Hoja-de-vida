@@ -1,139 +1,393 @@
 <!DOCTYPE html>
-<html lang="es">
-
+<html lang="es" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hoja de Vida - Jorge Armando Moreno Vargas</title>
-    <link rel="stylesheet" href="estilos.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hoja de vida web de Jorge Armando Moreno Vargas, estudiante de Ingeniería de Sistemas en la UPDS con experiencia en gestión operativa, desarrollo web y automatización.">
+  <title>Hoja de Vida | Jorge Armando Moreno Vargas</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
+<body class="font-sans antialiased bg-[#F7F8F6] text-navy dark:bg-navy dark:text-platinum transition-colors duration-200">
 
-<body>
-    <header>
-        <img src="Foto.png" alt="Foto de perfil de Jorge" class="foto-perfil">
-        <h1>Jorge Armando Moreno Vargas</h1>
-        <p class="titulo-profesional">Estudiante de Ingeniería de Sistemas</p>
-        <p class="contacto">
-            jorge.moreno@pkfbolivia.com | +591 67851204 | Santa Cruz, Bolivia
+  <!-- ==================== BARRA SUPERIOR (oculta al imprimir) ==================== -->
+  <header class="print:hidden sticky top-0 z-50 border-b border-steel/20 dark:border-platinum/12 bg-[#F7F8F6]/90 dark:bg-navy/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="https://portafolio-rho-lac.vercel.app/" class="font-mono-tech text-xs text-steel dark:text-digital hover:text-navy dark:hover:text-white transition">
+          ← Portafolio
+        </a>
+        <span class="h-4 w-px bg-steel/30 dark:bg-platinum/20" aria-hidden="true"></span>
+        <a href="#inicio" class="font-display text-xl font-bold tracking-wide text-navy dark:text-white">JM</a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-[0.14em] text-steel dark:text-digital" aria-label="Secciones de la hoja de vida">
+        <a href="#perfil" class="hover:text-navy dark:hover:text-white transition">Perfil</a>
+        <a href="#experiencia" class="hover:text-navy dark:hover:text-white transition">Experiencia</a>
+        <a href="#habilidades" class="hover:text-navy dark:hover:text-white transition">Habilidades</a>
+        <a href="#proyectos" class="hover:text-navy dark:hover:text-white transition">Proyectos</a>
+        <a href="#contacto-form" class="hover:text-navy dark:hover:text-white transition">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-tema" type="button" class="cursor-pointer h-9 px-3 rounded-full border border-steel/30 dark:border-platinum/20 text-xs font-medium text-steel dark:text-platinum hover:bg-platinum/50 dark:hover:bg-navy-card transition" aria-label="Cambiar entre tema claro y oscuro">
+          Claro
+        </button>
+        <button id="btn-imprimir" type="button" class="hidden sm:inline-flex cursor-pointer items-center gap-1.5 h-9 px-4 rounded-full bg-navy text-white dark:bg-platinum dark:text-navy text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition">
+          Imprimir / PDF
+        </button>
+        <button id="navToggle" type="button" class="md:hidden cursor-pointer w-9 h-9 rounded-full border border-steel/30 dark:border-platinum/20 flex items-center justify-center text-sm text-navy dark:text-platinum hover:bg-platinum/50 dark:hover:bg-navy-card transition" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNav">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú desplegable en móvil -->
+    <nav id="mobileNav" class="hidden md:hidden border-t border-steel/15 dark:border-platinum/10 bg-[#F7F8F6] dark:bg-navy px-5 py-4" aria-label="Navegación móvil">
+      <ul class="flex flex-col gap-3 text-sm font-semibold uppercase tracking-[0.12em] text-steel dark:text-digital">
+        <li><a href="#perfil" class="block py-1 hover:text-navy dark:hover:text-white">Perfil</a></li>
+        <li><a href="#experiencia" class="block py-1 hover:text-navy dark:hover:text-white">Experiencia</a></li>
+        <li><a href="#habilidades" class="block py-1 hover:text-navy dark:hover:text-white">Habilidades</a></li>
+        <li><a href="#proyectos" class="block py-1 hover:text-navy dark:hover:text-white">Proyectos</a></li>
+        <li><a href="#contacto-form" class="block py-1 hover:text-navy dark:hover:text-white">Contacto</a></li>
+        <li class="pt-2 border-t border-steel/15 dark:border-platinum/10">
+          <button id="btn-imprimir-mobile" type="button" class="cursor-pointer text-xs font-mono-tech uppercase text-navy dark:text-white">
+            Imprimir / Guardar PDF ↗
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="inicio" class="max-w-5xl mx-auto px-5 sm:px-8 py-10 sm:py-14 space-y-10">
+
+    <!-- ==================== ENCABEZADO DEL CV ==================== -->
+    <section class="rounded-2xl border border-steel/20 dark:border-platinum/12 bg-white dark:bg-navy-soft overflow-hidden">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-end px-6 sm:px-10 pt-8 sm:pt-10 pb-0">
+        <div class="md:col-span-8 pb-8 sm:pb-10">
+          <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-steel dark:text-digital mb-3">
+            Hoja de Vida · Ingeniería de Sistemas
+          </p>
+          <h1 class="font-display font-bold uppercase text-5xl sm:text-6xl lg:text-[68px] leading-[0.9] tracking-[-0.01em] text-navy dark:text-white mb-4">
+            Jorge Armando<br>
+            <span class="text-steel dark:text-digital">Moreno Vargas</span>
+          </h1>
+          <p class="text-sm sm:text-base text-steel dark:text-platinum/80 mb-6">
+            Estudiante de Ingeniería de Sistemas (UPDS) · Gestión operativa, desarrollo web y automatización.
+          </p>
+
+          <!-- Datos de contacto clicables -->
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-mono-tech text-steel dark:text-digital">
+            <a href="mailto:jorge.moreno@pkfbolivia.com" class="hover:text-navy dark:hover:text-white underline underline-offset-4">
+              jorge.moreno@pkfbolivia.com
+            </a>
+            <a href="tel:+59167851204" class="hover:text-navy dark:hover:text-white">
+              +591 67851204
+            </a>
+            <span>Santa Cruz, Bolivia</span>
+          </div>
+
+          <div class="print:hidden mt-5 flex flex-wrap gap-2.5 text-xs font-semibold uppercase tracking-wider">
+            <a href="https://github.com/JorginhoDevOps" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-md bg-navy text-white dark:bg-platinum dark:text-navy hover:opacity-90 transition">
+              GitHub ↗
+            </a>
+            <a href="https://www.linkedin.com/in/jorge-armando-moreno-vargas-b238a0175" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-md border border-steel/30 dark:border-platinum/20 text-navy dark:text-platinum hover:border-navy dark:hover:border-white transition">
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Retrato formal sin fondo -->
+        <div class="md:col-span-4 flex justify-center md:justify-end">
+          <div class="relative w-52 sm:w-60">
+            <div class="pointer-events-none absolute -top-2 -right-2 w-44 h-44 rounded-full border border-steel/20 dark:border-platinum/15 [clip-path:inset(0_0_20%_45%)]" aria-hidden="true"></div>
+            <img
+              src="assets/img/jorge-formal.png"
+              alt="Foto de perfil formal de Jorge Armando Moreno Vargas"
+              width="600"
+              height="800"
+              class="relative z-10 w-full h-auto block select-none drop-shadow-[0_12px_24px_rgba(13,27,42,0.28)]"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PERFIL PROFESIONAL ==================== -->
+    <section id="perfil" class="rounded-2xl border border-steel/20 dark:border-platinum/12 bg-white dark:bg-navy-soft p-6 sm:p-8">
+      <p class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-steel dark:text-digital mb-2">01 · Resumen</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-navy dark:text-white mb-4">
+        Perfil Profesional
+      </h2>
+      <p class="text-sm sm:text-base text-steel dark:text-platinum/80 leading-relaxed">
+        Estudiante de Ingeniería de Sistemas en la Universidad Privada Domingo Savio (UPDS) con amplia trayectoria en gestión administrativa, operativa y trámites. Apasionado por la tecnología, el desarrollo web bajo estándares W3C y la automatización de procesos para resolver problemas reales de manera ordenada y eficiente.
+      </p>
+    </section>
+
+    <!-- ==================== EXPERIENCIA LABORAL (TIMELINE) ==================== -->
+    <section id="experiencia" class="rounded-2xl border border-steel/20 dark:border-platinum/12 bg-white dark:bg-navy-soft p-6 sm:p-8">
+      <p class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-steel dark:text-digital mb-2">02 · Trayectoria</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-navy dark:text-white mb-6">
+        Experiencia Laboral
+      </h2>
+
+      <ol class="relative border-l border-steel/30 dark:border-platinum/20 ml-2 space-y-7">
+        <li class="pl-6 relative">
+          <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-navy dark:bg-platinum" aria-hidden="true"></span>
+          <p class="font-mono-tech text-xs uppercase tracking-wider text-steel dark:text-digital">Actualidad</p>
+          <h3 class="text-lg font-semibold text-navy dark:text-white mt-0.5">GDCON</h3>
+          <p class="text-sm text-steel dark:text-platinum/75 mt-1 leading-relaxed">
+            Gestión operativa y soporte en trámites administrativos, seguimiento documental y organización de procesos internos.
+          </p>
+        </li>
+
+        <li class="pl-6 relative">
+          <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-steel dark:bg-digital" aria-hidden="true"></span>
+          <p class="font-mono-tech text-xs uppercase tracking-wider text-steel dark:text-digital">2010 – 2021</p>
+          <h3 class="text-lg font-semibold text-navy dark:text-white mt-0.5">Imcruz</h3>
+          <p class="text-sm text-steel dark:text-platinum/75 mt-1 leading-relaxed">
+            Gestión y seguimiento integral de trámites vehiculares, control de documentación y coordinación administrativa.
+          </p>
+        </li>
+
+        <li class="pl-6 relative">
+          <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-steel dark:bg-digital" aria-hidden="true"></span>
+          <p class="font-mono-tech text-xs uppercase tracking-wider text-steel dark:text-digital">2008 – 2010</p>
+          <h3 class="text-lg font-semibold text-navy dark:text-white mt-0.5">Servitrámites Bolivia</h3>
+          <p class="text-sm text-steel dark:text-platinum/75 mt-1 leading-relaxed">
+            Gestión de trámites y atención administrativa al cliente con foco en cumplimiento de plazos.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ==================== FORMACIÓN E IDIOMAS (2 COLUMNAS) ==================== -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <section id="formacion" class="md:col-span-7 rounded-2xl border border-steel/20 dark:border-platinum/12 bg-white dark:bg-navy-soft p-6 sm:p-8">
+        <p class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-steel dark:text-digital mb-2">03 · Educación</p>
+        <h2 class="font-display text-3xl font-bold uppercase tracking-tight text-navy dark:text-white mb-5">
+          Formación Académica
+        </h2>
+        <ul class="divide-y divide-steel/15 dark:divide-platinum/10 text-sm">
+          <li class="py-3.5 first:pt-0 flex justify-between gap-4">
+            <div>
+              <p class="font-semibold text-navy dark:text-white">Ingeniería de Sistemas</p>
+              <p class="text-steel dark:text-digital mt-0.5">Universidad Privada Domingo Savio (UPDS)</p>
+            </div>
+            <span class="font-mono-tech text-xs text-steel dark:text-digital shrink-0">En curso</span>
+          </li>
+          <li class="py-3.5 last:pb-0 flex justify-between gap-4">
+            <div>
+              <p class="font-semibold text-navy dark:text-white">Bachiller en Humanidades</p>
+              <p class="text-steel dark:text-digital mt-0.5">Educación Secundaria</p>
+            </div>
+            <span class="font-mono-tech text-xs text-steel dark:text-digital shrink-0">2003</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="idiomas" class="md:col-span-5 rounded-2xl border border-steel/20 dark:border-platinum/12 bg-white dark:bg-navy-soft p-6 sm:p-8">
+        <p class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-steel dark:text-digital mb-2">04 · Comunicación</p>
+        <h2 class="font-display text-3xl font-bold uppercase tracking-tight text-navy dark:text-white mb-5">
+          Idiomas
+        </h2>
+        <ul class="divide-y divide-steel/15 dark:divide-platinum/10 text-sm">
+          <li class="py-3.5 first:pt-0 flex justify-between gap-4">
+            <span class="font-semibold text-navy dark:text-white">Español</span>
+            <span class="font-mono-tech text-xs text-steel dark:text-digital">Nativo</span>
+          </li>
+          <li class="py-3.5 last:pb-0 flex justify-between gap-4">
+            <div>
+              <p class="font-semibold text-navy dark:text-white">Inglés</p>
+              <p class="text-xs text-steel dark:text-digital mt-0.5">Academia de Idiomas (ADI - UPDS)</p>
+            </div>
+            <span class="font-mono-tech text-xs text-steel dark:text-digital shrink-0">Módulo 5</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ==================== HABILIDADES ==================== -->
+    <section id="habilidades" class="rounded-2xl border border-steel/20 dark:border-platinum/12 bg-white dark:bg-navy-soft p-6 sm:p-8">
+      <p class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-steel dark:text-digital mb-2">05 · Competencias</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-navy dark:text-white mb-6">
+        Habilidades
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-xl border border-steel/15 dark:border-platinum/10 bg-[#F7F8F6] dark:bg-navy p-5">
+          <h3 class="font-mono-tech text-xs uppercase tracking-widest text-steel dark:text-digital mb-4">Técnicas</h3>
+          <ul class="flex flex-wrap gap-2 text-xs font-medium text-navy dark:text-platinum">
+            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">HTML5 semántico</li>
+            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">CSS3</li>
+            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">Tailwind CSS v4</li>
+            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">JavaScript</li>
+            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">C# / .NET (Windows Forms)</li>
+            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">Excel VBA y automatización</li>
+            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">Git y GitHub</li>
+            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">Virtualización y servidores</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-steel/15 dark:border-platinum/10 bg-[#F7F8F6] dark:bg-navy p-5">
+          <h3 class="font-mono-tech text-xs uppercase tracking-widest text-steel dark:text-digital mb-4">Blandas</h3>
+          <ul class="flex flex-wrap gap-2 text-xs font-medium text-navy dark:text-platinum">
+            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">Trabajo en equipo</li>
+            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">Comunicación efectiva</li>
+            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">Resolución de problemas</li>
+            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">Organización y gestión del tiempo</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROYECTOS ==================== -->
+    <section id="proyectos" class="rounded-2xl border border-steel/20 dark:border-platinum/12 bg-white dark:bg-navy-soft p-6 sm:p-8">
+      <p class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-steel dark:text-digital mb-2">06 · Portafolio práctico</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-navy dark:text-white mb-6">
+        Proyectos Destacados
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="rounded-xl border border-steel/20 dark:border-platinum/12 bg-[#F7F8F6] dark:bg-navy p-5 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-mono-tech text-[11px] uppercase text-steel dark:text-digital">Proyecto Socioformativo · SIS-0140</span>
+            <a href="https://centro-de-apoyo.vercel.app/" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-xs text-navy dark:text-white underline underline-offset-4">Ver sitio ↗</a>
+          </div>
+          <h3 class="text-base font-semibold text-navy dark:text-white mb-1.5">Portal para Centros de Apoyo Escolar</h3>
+          <p class="text-sm text-steel dark:text-platinum/75 leading-relaxed">
+            Sitio institucional responsive en Tailwind CSS v4 orientado a visibilizar y formalizar centros de apoyo escolar en Santa Cruz de la Sierra.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-steel/20 dark:border-platinum/12 bg-[#F7F8F6] dark:bg-navy p-5 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-mono-tech text-[11px] uppercase text-steel dark:text-digital">Equipo Web · 5 páginas</span>
+            <a href="https://srm-devs.vercel.app/" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-xs text-navy dark:text-white underline underline-offset-4">Ver sitio ↗</a>
+          </div>
+          <h3 class="text-base font-semibold text-navy dark:text-white mb-1.5">SRM DEVs</h3>
+          <p class="text-sm text-steel dark:text-platinum/75 leading-relaxed">
+            Web corporativa del equipo Serrano, Ruiz y Moreno: nosotros, servicios, metodología Kanban y formulario accesible.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-steel/20 dark:border-platinum/12 bg-[#F7F8F6] dark:bg-navy p-5 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-mono-tech text-[11px] uppercase text-steel dark:text-digital">Escritorio · C# / .NET</span>
+          </div>
+          <h3 class="text-base font-semibold text-navy dark:text-white mb-1.5">Sistema de Gestión de Trámites</h3>
+          <p class="text-sm text-steel dark:text-platinum/75 leading-relaxed">
+            Aplicación en Windows Forms diseñada para el control ordenado de registros y generación de reportes operativos.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-steel/20 dark:border-platinum/12 bg-[#F7F8F6] dark:bg-navy p-5 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-mono-tech text-[11px] uppercase text-steel dark:text-digital">Automatización · Excel VBA</span>
+          </div>
+          <h3 class="text-base font-semibold text-navy dark:text-white mb-1.5">Automatización de Reportes</h3>
+          <p class="text-sm text-steel dark:text-platinum/75 leading-relaxed">
+            Macros en VBA para agilizar el control, consolidación y envío diario de listados administrativos.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIONES INTERACTIVAS (ocultas al imprimir PDF) ==================== -->
+    <div class="print:hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Calculadora de Promedio -->
+      <section id="calculadora" class="lg:col-span-5 rounded-2xl border border-steel/20 dark:border-platinum/12 bg-white dark:bg-navy-soft p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <p class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-steel dark:text-digital mb-2">Demo JavaScript</p>
+          <h2 class="font-display text-3xl font-bold uppercase tracking-tight text-navy dark:text-white mb-2">
+            Calculadora de Promedio
+          </h2>
+          <p class="text-xs text-steel dark:text-digital mb-5">
+            Ingresa tus tres notas (escala de 0 a 100; nota mínima de aprobación: 51).
+          </p>
+
+          <div class="space-y-3 mb-5">
+            <div>
+              <label for="nota1" class="block font-mono-tech text-xs text-steel dark:text-digital mb-1">Nota 1 (0–100)</label>
+              <input type="number" id="nota1" min="0" max="100" step="0.5" placeholder="Ej. 75" class="w-full px-3.5 py-2.5 rounded-md border border-steel/30 dark:border-platinum/20 bg-[#F7F8F6] dark:bg-navy text-sm text-navy dark:text-white">
+            </div>
+            <div>
+              <label for="nota2" class="block font-mono-tech text-xs text-steel dark:text-digital mb-1">Nota 2 (0–100)</label>
+              <input type="number" id="nota2" min="0" max="100" step="0.5" placeholder="Ej. 82" class="w-full px-3.5 py-2.5 rounded-md border border-steel/30 dark:border-platinum/20 bg-[#F7F8F6] dark:bg-navy text-sm text-navy dark:text-white">
+            </div>
+            <div>
+              <label for="nota3" class="block font-mono-tech text-xs text-steel dark:text-digital mb-1">Nota 3 (0–100)</label>
+              <input type="number" id="nota3" min="0" max="100" step="0.5" placeholder="Ej. 90" class="w-full px-3.5 py-2.5 rounded-md border border-steel/30 dark:border-platinum/20 bg-[#F7F8F6] dark:bg-navy text-sm text-navy dark:text-white">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            <button id="btn-calcular" type="button" class="cursor-pointer px-5 py-2.5 rounded-md bg-navy text-white dark:bg-platinum dark:text-navy text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition">
+              Calcular promedio
+            </button>
+            <button id="btn-limpiar" type="button" class="cursor-pointer px-4 py-2.5 rounded-md border border-steel/30 dark:border-platinum/20 text-xs font-semibold uppercase tracking-wider text-steel dark:text-digital hover:text-navy dark:hover:text-white transition">
+              Limpiar
+            </button>
+          </div>
+        </div>
+
+        <p id="resultado-promedio" class="mt-5 text-sm font-semibold min-h-[1.5rem]" aria-live="polite"></p>
+      </section>
+
+      <!-- Formulario de Contacto -->
+      <section id="contacto-form" class="lg:col-span-7 rounded-2xl border border-steel/20 dark:border-platinum/12 bg-white dark:bg-navy-soft p-6 sm:p-7">
+        <p class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-steel dark:text-digital mb-2">Contacto directo</p>
+        <h2 class="font-display text-3xl font-bold uppercase tracking-tight text-navy dark:text-white mb-2">
+          Envíame un mensaje
+        </h2>
+        <p class="text-xs text-steel dark:text-digital mb-5">
+          Todos los campos se validan con JavaScript antes del envío.
         </p>
-        <button id="btn-tema">🌙 Cambiar Tema</button>
-    </header>
 
-    <main>
-        <section id="perfil">
-            <h2>Perfil Profesional</h2>
-            <p>
-                Estudiante de Ingeniería de Sistemas en la UPDS con amplia experiencia en gestión administrativa y trámites. Apasionado por la tecnología, el desarrollo de software y la automatización de procesos para resolver problemas reales.
-            </p>
-        </section>
-
-        <section id="experiencia">
-            <h2>Experiencia Laboral</h2>
-            <ul>
-                <li>
-                    <strong>Actualidad:</strong> GDCON — Gestión operativa y soporte en trámites.
-                </li>
-                <li>
-                    <strong>2010 – 2021:</strong> Imcruz — Gestión y seguimiento de trámites vehiculares y documentación.
-                </li>
-                <li>
-                    <strong>2008 – 2010:</strong> Servitrámites Bolivia — Gestión de trámites y atención administrativa.
-                </li>
-            </ul>
-        </section>
-
-        <section id="formacion">
-            <h2>Formación Académica</h2>
-            <ul>
-                <li>
-                    <strong>En curso:</strong> Ingeniería de Sistemas — Universidad Privada Domingo Savio (UPDS).
-                </li>
-                <li>
-                    <strong>En curso:</strong> Inglés (Módulo 5) — Academia de Idiomas (ADI - UPDS).
-                </li>
-                <li>
-                    <strong>2003:</strong> Bachiller en Humanidades.
-                </li>
-            </ul>
-        </section>
-
-        <section id="idiomas">
-            <h2>Idiomas</h2>
-            <ul>
-                <li><strong>Español:</strong> Nativo.</li>
-                <li><strong>Inglés:</strong> En curso (Módulo 5 — ADI UPDS).</li>
-            </ul>
-        </section>
-
-        <section id="habilidades">
-            <h2>Habilidades</h2>
-            <div class="habilidades-tecnicas">
-                <h3>Técnicas</h3>
-                <ul>
-                    <li>HTML5 y CSS3</li>
-                    <li>C# / .NET (Windows Forms)</li>
-                    <li>Excel VBA y automatización</li>
-                    <li>Git y GitHub</li>
-                    <li>Virtualización y administración de servidores</li>
-                </ul>
+        <form id="form-contacto" class="space-y-4" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="nombre" class="block font-mono-tech text-xs text-steel dark:text-digital mb-1">Tu nombre</label>
+              <input type="text" id="nombre" autocomplete="name" placeholder="Nombre completo" class="w-full px-3.5 py-2.5 rounded-md border border-steel/30 dark:border-platinum/20 bg-[#F7F8F6] dark:bg-navy text-sm text-navy dark:text-white">
             </div>
-            <div class="habilidades-blandas">
-                <h3>Blandas</h3>
-                <ul>
-                    <li>Trabajo en equipo</li>
-                    <li>Comunicación efectiva</li>
-                    <li>Resolución de problemas</li>
-                    <li>Organización y gestión del tiempo</li>
-                </ul>
+            <div>
+              <label for="email" class="block font-mono-tech text-xs text-steel dark:text-digital mb-1">Correo electrónico</label>
+              <input type="email" id="email" autocomplete="email" placeholder="nombre@dominio.com" class="w-full px-3.5 py-2.5 rounded-md border border-steel/30 dark:border-platinum/20 bg-[#F7F8F6] dark:bg-navy text-sm text-navy dark:text-white">
             </div>
-        </section>
+          </div>
 
-        <section id="proyectos">
-            <h2>Proyectos</h2>
-            <ul>
-                <li>
-                    <strong>Hoja de Vida Web:</strong> Página personal desarrollada con HTML5 semántico y CSS3.
-                </li>
-                <li>
-                    <strong>Sistema de Gestión de Trámites (C#):</strong> Aplicación de escritorio en Windows Forms para control de registros y generación de reportes.
-                </li>
-                <li>
-                    <strong>Automatización de Reportes (Excel VBA):</strong> Macros para agilizar el control y envío diario de listados administrativos.
-                </li>
-            </ul>
-        </section>
-        <section id="calculadora">
-            <h2>Calculadora de Promedio</h2>
-            <div class="campos-calculadora">
-                <input type="number" id="nota1" placeholder="Nota 1 (0-100)" min="0" max="100">
-                <input type="number" id="nota2" placeholder="Nota 2 (0-100)" min="0" max="100">
-                <input type="number" id="nota3" placeholder="Nota 3 (0-100)" min="0" max="100">
-            </div>
-            <button id="btn-calcular">Calcular Promedio</button>
-            <p id="resultado-promedio"></p>
-        </section>
-        <section id="contacto-form">
-            <h2>Contacto</h2>
-            <form id="form-contacto" novalidate>
-                <input type="text" id="nombre" placeholder="Tu nombre">
-                <input type="email" id="email" placeholder="Tu correo electrónico">
-                <textarea id="mensaje" rows="4" placeholder="Escribe tu mensaje (mínimo 10 caracteres)..."></textarea>
-                <button type="submit">Enviar</button>
-                <p id="mensaje-error"></p>
-                <p id="mensaje-exito"></p>
-            </form>
-        </section>
-    </main>
+          <div>
+            <label for="mensaje" class="block font-mono-tech text-xs text-steel dark:text-digital mb-1">Mensaje (mínimo 10 caracteres)</label>
+            <textarea id="mensaje" rows="4" placeholder="Cuéntame en qué puedo ayudarte..." class="w-full px-3.5 py-2.5 rounded-md border border-steel/30 dark:border-platinum/20 bg-[#F7F8F6] dark:bg-navy text-sm text-navy dark:text-white"></textarea>
+          </div>
 
-    <footer>
-        <p>© 2026 Jorge Armando Moreno Vargas. Todos los derechos reservados.</p>
-        <p>
-            <a href="mailto:jorge.moreno@pkfbolivia.com">Enviar correo</a> |
-            <a href="https://github.com/JorginhoDevOps" target="_blank">GitHub</a> |
-            <a href="https://www.linkedin.com/in/jorge-armando-moreno-vargas-b238a0175" target="_blank">LinkedIn</a>
-        </p>
-    </footer>
-    <script src="script.js"></script>
+          <button type="submit" class="cursor-pointer px-6 py-3 rounded-md bg-navy text-white dark:bg-platinum dark:text-navy text-xs font-semibold uppercase tracking-[0.14em] hover:opacity-90 transition">
+            Enviar mensaje
+          </button>
+
+          <p id="mensaje-error" class="text-sm font-medium text-red-700 dark:text-red-400" aria-live="polite"></p>
+          <p id="mensaje-exito" class="text-sm font-medium text-emerald-700 dark:text-emerald-400" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-steel/20 dark:border-platinum/10 py-6 mt-6 text-xs text-steel dark:text-digital">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-wrap justify-between items-center gap-3 font-mono-tech">
+      <span>© <span id="year">2026</span> Jorge Armando Moreno Vargas</span>
+      <div class="print:hidden flex flex-wrap gap-4">
+        <a href="https://portafolio-rho-lac.vercel.app/" class="hover:text-navy dark:hover:text-white">Portafolio</a>
+        <a href="mailto:jorge.moreno@pkfbolivia.com" class="hover:text-navy dark:hover:text-white">Correo</a>
+        <a href="https://github.com/JorginhoDevOps" target="_blank" rel="noopener noreferrer" class="hover:text-navy dark:hover:text-white">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/jorge-armando-moreno-vargas-b238a0175" target="_blank" rel="noopener noreferrer" class="hover:text-navy dark:hover:text-white">LinkedIn ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
 </body>
-
 </html>

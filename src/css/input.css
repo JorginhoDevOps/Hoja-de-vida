@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/*
+  1. MODO OSCURO POR CLASE (.dark en <html>)
+  Permite alternar entre modo oscuro y claro con JavaScript.
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  2. PERSONALIZACIÓN DEL FRAMEWORK (@theme)
+  Misma identidad visual que el Portafolio y SRM DEVs para mantener
+  coherencia en toda la marca personal.
+*/
+@theme {
+  --color-navy: #0D1B2A;
+  --color-navy-soft: #132234;
+  --color-navy-card: #17283D;
+  --color-steel: #415A77;
+  --color-digital: #778DA9;
+  --color-platinum: #E0E1DD;
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono-tech: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/*
+  3. COMPORTAMIENTO BASE Y ACCESIBILIDAD
+*/
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-digital);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/*
+  4. ESTILOS DE IMPRESIÓN / EXPORTACIÓN A PDF (@media print)
+  Al presionar "Imprimir / PDF" el navegador genera un currículum limpio
+  en fondo blanco, ocultando la navegación, la calculadora y el formulario.
+*/
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0D1B2A !important;
+  }
+
+  section,
+  article {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+}
