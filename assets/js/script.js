@@ -190,3 +190,135 @@ if (formContacto) {
     formContacto.reset();
   });
 }
+
+/* ==========================================================================
+   7. CARRUSEL AUTOMOVIBLE DE HABILIDADES CON MOCKUPS
+   Cambia cada 5 segundos, se pausa al pasar el cursor y soporta swipe móvil.
+   ========================================================================== */
+const SKILL_SLIDES = [
+  {
+    category: "01 / Frontend Web",
+    title: "Desarrollo Web Moderno",
+    desc: "Maquetación con HTML5 semántico, personalización de variables en Tailwind CSS v4 y componentes interactivos accesibles en JavaScript puro.",
+    tags: ["HTML5", "CSS3", "Tailwind CSS v4", "JavaScript", "W3C"]
+  },
+  {
+    category: "02 / Escritorio",
+    title: "C# / .NET Windows Forms",
+    desc: "Construcción de aplicaciones de escritorio orientadas a control de trámites, registro de expedientes y generación estructurada de reportes.",
+    tags: ["C#", ".NET", "Windows Forms", "Reportes"]
+  },
+  {
+    category: "03 / Productividad",
+    title: "Excel VBA y Automatización",
+    desc: "Diseño de macros y flujos automáticos para consolidar listados diarios, evitar errores repetitivos y acelerar tareas administrativas.",
+    tags: ["Excel VBA", "Macros", "Automatización", "Reportes diarios"]
+  },
+  {
+    category: "04 / Infraestructura",
+    title: "Git, Despliegue y Servidores",
+    desc: "Control de versiones en equipo con Git y GitHub, publicación continua en Vercel, además de virtualización y administración básica de servidores.",
+    tags: ["Git", "GitHub", "Vercel", "Virtualización", "Servidores"]
+  }
+];
+
+const skillsCarousel = document.getElementById("skillsCarousel");
+const skillMockups = document.querySelectorAll(".skill-mockup");
+const skillTabs = document.querySelectorAll(".skill-tab");
+const skillPauseBtn = document.getElementById("skillPause");
+
+if (skillsCarousel && skillMockups.length > 0) {
+  const SKILL_DURATION = 5000;
+  let skillIndex = 0;
+  let skillPaused = false;
+  let skillTimer = null;
+
+  function renderSkill(index) {
+    skillIndex = (index + SKILL_SLIDES.length) % SKILL_SLIDES.length;
+    const item = SKILL_SLIDES[skillIndex];
+
+    document.getElementById("skillCategory").textContent = item.category;
+    document.getElementById("skillCounter").textContent = `${skillIndex + 1} / ${SKILL_SLIDES.length}`;
+    document.getElementById("skillTitle").textContent = item.title;
+    document.getElementById("skillDesc").textContent = item.desc;
+
+    const tagsBox = document.getElementById("skillTags");
+    tagsBox.replaceChildren();
+    item.tags.forEach((tag) => {
+      const span = document.createElement("span");
+      span.className = "px-2.5 py-1 rounded border border-steel/25 dark:border-platinum/15 bg-[#F7F8F6] dark:bg-navy";
+      span.textContent = tag;
+      tagsBox.appendChild(span);
+    });
+
+    skillMockups.forEach((mockup, i) => {
+      mockup.classList.toggle("hidden", i !== skillIndex);
+    });
+
+    skillTabs.forEach((tab, i) => {
+      const bar = tab.querySelector(".skill-bar");
+      bar.classList.remove("progress-fill");
+      bar.style.transform = i === skillIndex ? "" : "scaleX(0)";
+      tab.classList.toggle("bg-platinum/55", i === skillIndex);
+      tab.classList.toggle("dark:bg-navy-card", i === skillIndex);
+      if (i === skillIndex) {
+        void bar.offsetWidth;
+        bar.classList.add("progress-fill");
+      }
+    });
+
+    restartSkillTimer();
+  }
+
+  function restartSkillTimer() {
+    clearInterval(skillTimer);
+    if (!skillPaused) {
+      skillTimer = setInterval(() => renderSkill(skillIndex + 1), SKILL_DURATION);
+    }
+  }
+
+  document.getElementById("skillPrev").addEventListener("click", () => renderSkill(skillIndex - 1));
+  document.getElementById("skillNext").addEventListener("click", () => renderSkill(skillIndex + 1));
+
+  skillTabs.forEach((tab) => {
+    tab.addEventListener("click", () => renderSkill(Number(tab.dataset.skill)));
+  });
+
+  if (skillPauseBtn) {
+    skillPauseBtn.addEventListener("click", () => {
+      skillPaused = !skillPaused;
+      skillsCarousel.classList.toggle("carousel-paused", skillPaused);
+      skillPauseBtn.textContent = skillPaused ? "Reanudar" : "Pausar";
+      restartSkillTimer();
+    });
+  }
+
+  skillsCarousel.addEventListener("mouseenter", () => {
+    if (!skillPaused) {
+      skillsCarousel.classList.add("carousel-paused");
+      clearInterval(skillTimer);
+    }
+  });
+
+  skillsCarousel.addEventListener("mouseleave", () => {
+    if (!skillPaused) {
+      skillsCarousel.classList.remove("carousel-paused");
+      restartSkillTimer();
+    }
+  });
+
+  let touchX = 0;
+  skillsCarousel.addEventListener("touchstart", (e) => {
+    touchX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  skillsCarousel.addEventListener("touchend", (e) => {
+    const diff = e.changedTouches[0].screenX - touchX;
+    if (Math.abs(diff) > 45) {
+      renderSkill(diff < 0 ? skillIndex + 1 : skillIndex - 1);
+    }
+  }, { passive: true });
+
+  renderSkill(0);
+}
+

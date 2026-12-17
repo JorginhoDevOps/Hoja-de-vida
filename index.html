@@ -210,36 +210,251 @@
       </section>
     </div>
 
-    <!-- ==================== HABILIDADES ==================== -->
+    <!-- ==================== HABILIDADES (CARRUSEL CON MOCKUPS) ==================== -->
     <section id="habilidades" class="rounded-2xl border border-steel/20 dark:border-platinum/12 bg-white dark:bg-navy-soft p-6 sm:p-8">
-      <p class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-steel dark:text-digital mb-2">05 · Competencias</p>
-      <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-navy dark:text-white mb-6">
-        Habilidades
-      </h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="rounded-xl border border-steel/15 dark:border-platinum/10 bg-[#F7F8F6] dark:bg-navy p-5">
-          <h3 class="font-mono-tech text-xs uppercase tracking-widest text-steel dark:text-digital mb-4">Técnicas</h3>
-          <ul class="flex flex-wrap gap-2 text-xs font-medium text-navy dark:text-platinum">
-            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">HTML5 semántico</li>
-            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">CSS3</li>
-            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">Tailwind CSS v4</li>
-            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">JavaScript</li>
-            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">C# / .NET (Windows Forms)</li>
-            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">Excel VBA y automatización</li>
-            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">Git y GitHub</li>
-            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">Virtualización y servidores</li>
-          </ul>
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div>
+          <p class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-steel dark:text-digital mb-2">05 · Competencias en acción</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-navy dark:text-white">
+            Habilidades
+          </h2>
         </div>
 
-        <div class="rounded-xl border border-steel/15 dark:border-platinum/10 bg-[#F7F8F6] dark:bg-navy p-5">
-          <h3 class="font-mono-tech text-xs uppercase tracking-widest text-steel dark:text-digital mb-4">Blandas</h3>
-          <ul class="flex flex-wrap gap-2 text-xs font-medium text-navy dark:text-platinum">
-            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">Trabajo en equipo</li>
-            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">Comunicación efectiva</li>
-            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">Resolución de problemas</li>
-            <li class="px-3 py-1.5 rounded-md border border-steel/25 dark:border-platinum/15 bg-white dark:bg-navy-soft">Organización y gestión del tiempo</li>
-          </ul>
+        <!-- Controles del carrusel (ocultos al imprimir) -->
+        <div class="print:hidden flex items-center gap-2">
+          <button id="skillPrev" type="button" class="cursor-pointer w-9 h-9 rounded-full border border-steel/30 dark:border-platinum/20 flex items-center justify-center text-sm hover:bg-platinum/50 dark:hover:bg-navy-card transition" aria-label="Habilidad anterior">
+            ←
+          </button>
+          <button id="skillNext" type="button" class="cursor-pointer w-9 h-9 rounded-full border border-steel/30 dark:border-platinum/20 flex items-center justify-center text-sm hover:bg-platinum/50 dark:hover:bg-navy-card transition" aria-label="Siguiente habilidad">
+            →
+          </button>
+          <button id="skillPause" type="button" class="cursor-pointer h-9 px-3 rounded-full border border-steel/30 dark:border-platinum/20 font-mono-tech text-xs text-steel dark:text-digital hover:bg-platinum/50 dark:hover:bg-navy-card transition">
+            Pausar
+          </button>
+        </div>
+      </div>
+
+      <!-- Carrusel interactivo con Mockups (solo pantalla) -->
+      <div id="skillsCarousel" class="print:hidden rounded-xl border border-steel/20 dark:border-platinum/12 overflow-hidden bg-[#F7F8F6] dark:bg-navy">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+
+          <!-- ZONA DE MOCKUPS (4 mockups realistas según el bloque de habilidad) -->
+          <div class="lg:col-span-7 p-5 sm:p-7 bg-[#ECEEEB] dark:bg-[#0A1522] flex items-center justify-center border-b lg:border-b-0 lg:border-r border-steel/15 dark:border-platinum/10">
+            <div class="w-full max-w-[490px] relative min-h-[250px] flex items-center">
+
+              <!-- Mockup 0: Desarrollo Web Frontend (Editor + Navegador Tailwind v4) -->
+              <div class="skill-mockup w-full rounded-xl overflow-hidden border border-steel/30 dark:border-platinum/15 bg-navy text-platinum shadow-xl transition-opacity duration-500">
+                <div class="h-7 px-3 bg-[#152436] border-b border-white/10 flex items-center justify-between">
+                  <div class="flex items-center gap-1.5" aria-hidden="true">
+                    <span class="w-2 h-2 rounded-full bg-white/30"></span>
+                    <span class="w-2 h-2 rounded-full bg-white/30"></span>
+                    <span class="w-2 h-2 rounded-full bg-white/30"></span>
+                  </div>
+                  <span class="font-mono-tech text-[10px] text-platinum/70">src/css/input.css · Tailwind v4</span>
+                  <span class="font-mono-tech text-[10px] text-digital">W3C</span>
+                </div>
+                <div class="p-4 grid grid-cols-12 gap-3 items-stretch font-mono-tech text-[11px]">
+                  <div class="col-span-7 rounded-lg bg-[#09131E] border border-white/10 p-3 leading-relaxed text-platinum/85">
+                    <p class="text-digital">@import "tailwindcss";</p>
+                    <p class="mt-1.5 text-white">@theme {</p>
+                    <p class="pl-3 text-platinum/75">--color-navy: #0D1B2A;</p>
+                    <p class="pl-3 text-platinum/75">--color-steel: #415A77;</p>
+                    <p class="pl-3 text-platinum/75">--color-platinum: #E0E1DD;</p>
+                    <p class="text-white">}</p>
+                    <p class="mt-1.5 text-emerald-400">✓ Build minified (70ms)</p>
+                  </div>
+                  <div class="col-span-5 rounded-lg bg-navy-soft border border-white/10 p-3 flex flex-col justify-between">
+                    <div>
+                      <span class="inline-block text-[9px] uppercase tracking-widest text-digital mb-1">Responsive</span>
+                      <div class="h-2.5 w-4/5 rounded bg-platinum/80 mb-1.5"></div>
+                      <div class="h-2 w-full rounded bg-digital/35 mb-1"></div>
+                      <div class="h-2 w-2/3 rounded bg-digital/35"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5 mt-3">
+                      <div class="h-10 rounded bg-navy border border-white/10"></div>
+                      <div class="h-10 rounded bg-navy border border-white/10"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mockup 1: Aplicaciones de Escritorio (C# / .NET Windows Forms) -->
+              <div class="skill-mockup hidden w-full rounded-xl overflow-hidden border border-steel/30 dark:border-platinum/15 bg-navy text-platinum shadow-xl">
+                <div class="h-7 px-3 bg-[#152436] border-b border-white/10 flex items-center justify-between">
+                  <span class="font-mono-tech text-[10px] text-platinum/80">Sistema de Gestión de Trámites · C# .NET</span>
+                  <div class="flex items-center gap-2 font-mono-tech text-[10px] text-platinum/60" aria-hidden="true">
+                    <span>—</span><span>□</span><span>✕</span>
+                  </div>
+                </div>
+                <div class="p-4 space-y-3 text-[11px]">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono-tech text-[10px] px-2 py-1 rounded bg-[#09131E] border border-white/10 text-digital">Filtro: Trámites activos</span>
+                    <span class="font-mono-tech text-[10px] px-2.5 py-1 rounded bg-platinum text-navy font-semibold">Generar Reporte</span>
+                  </div>
+                  <div class="rounded-lg border border-white/10 overflow-hidden font-mono-tech text-[10px]">
+                    <div class="grid grid-cols-12 bg-[#152436] px-2.5 py-1.5 text-digital">
+                      <span class="col-span-3">ID</span>
+                      <span class="col-span-6">TRÁMITE</span>
+                      <span class="col-span-3 text-right">ESTADO</span>
+                    </div>
+                    <div class="grid grid-cols-12 px-2.5 py-1.5 border-t border-white/10 bg-[#09131E]">
+                      <span class="col-span-3 text-platinum/60">#TR-104</span>
+                      <span class="col-span-6 truncate">Transferencia vehicular</span>
+                      <span class="col-span-3 text-right text-emerald-400">Listo</span>
+                    </div>
+                    <div class="grid grid-cols-12 px-2.5 py-1.5 border-t border-white/10 bg-navy-soft">
+                      <span class="col-span-3 text-platinum/60">#TR-105</span>
+                      <span class="col-span-6 truncate">Registro documental</span>
+                      <span class="col-span-3 text-right text-platinum">En curso</span>
+                    </div>
+                    <div class="grid grid-cols-12 px-2.5 py-1.5 border-t border-white/10 bg-[#09131E]">
+                      <span class="col-span-3 text-platinum/60">#TR-106</span>
+                      <span class="col-span-6 truncate">Control de expediente</span>
+                      <span class="col-span-3 text-right text-emerald-400">Listo</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mockup 2: Automatización con Excel VBA -->
+              <div class="skill-mockup hidden w-full rounded-xl overflow-hidden border border-steel/30 dark:border-platinum/15 bg-navy text-platinum shadow-xl">
+                <div class="h-7 px-3 bg-[#152436] border-b border-white/10 flex items-center justify-between font-mono-tech text-[10px]">
+                  <span class="text-platinum/80">Reportes_Diarios.xlsm · Macro VBA</span>
+                  <span class="text-emerald-400">AUTOMATIZADO</span>
+                </div>
+                <div class="p-4 space-y-3 font-mono-tech text-[10px]">
+                  <div class="rounded-lg bg-[#09131E] border border-white/10 p-3 leading-relaxed">
+                    <p class="text-digital">Sub ConsolidarReporteDiario()</p>
+                    <p class="pl-3 text-platinum/80">Call FiltrarPendientes(Hoja1)</p>
+                    <p class="pl-3 text-platinum/80">Call ExportarResumenPDF("Listado_Hoy")</p>
+                    <p class="text-digital">End Sub</p>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="rounded-lg bg-navy-soft border border-white/10 p-2">
+                      <p class="text-white font-semibold">Listado</p>
+                      <p class="text-digital text-[9px]">Consolidado</p>
+                    </div>
+                    <div class="rounded-lg bg-navy-soft border border-white/10 p-2">
+                      <p class="text-white font-semibold">Control</p>
+                      <p class="text-digital text-[9px]">Sin duplicados</p>
+                    </div>
+                    <div class="rounded-lg bg-navy-soft border border-white/10 p-2">
+                      <p class="text-emerald-400 font-semibold">Envío</p>
+                      <p class="text-digital text-[9px]">1 clic</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mockup 3: Git, GitHub, Vercel y Servidores -->
+              <div class="skill-mockup hidden w-full rounded-xl overflow-hidden border border-steel/30 dark:border-platinum/15 bg-navy text-platinum shadow-xl">
+                <div class="h-7 px-3 bg-[#152436] border-b border-white/10 flex items-center justify-between font-mono-tech text-[10px]">
+                  <span class="text-platinum/80">terminal · git &amp; deploy</span>
+                  <span class="text-digital">branch: main</span>
+                </div>
+                <div class="p-4 bg-[#09131E] font-mono-tech text-[11px] space-y-1.5 leading-relaxed">
+                  <p><span class="text-digital">$</span> git add . &amp;&amp; git commit -m "feat: tailwind v4"</p>
+                  <p class="text-platinum/70">[main 7709bbc] 13 files changed</p>
+                  <p><span class="text-digital">$</span> git push origin main</p>
+                  <p class="text-platinum/70">To github.com/JorginhoDevOps/Hoja-de-vida.git</p>
+                  <p class="pt-1 text-emerald-400">✓ Vercel Deployment Ready · Production</p>
+                  <p class="text-digital text-[10px]">+ Virtualización &amp; administración de servidores</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- FICHA DE LA HABILIDAD ACTIVA -->
+          <div class="lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between bg-white dark:bg-navy-soft" aria-live="polite">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span id="skillCategory" class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-steel dark:text-digital">
+                  01 / Frontend Web
+                </span>
+                <span id="skillCounter" class="font-mono-tech text-xs text-steel/70 dark:text-digital/70">1 / 4</span>
+              </div>
+              <h3 id="skillTitle" class="font-display text-3xl font-bold uppercase leading-[1.02] text-navy dark:text-white mb-3">
+                Desarrollo Web Moderno
+              </h3>
+              <p id="skillDesc" class="text-sm text-steel dark:text-platinum/75 leading-relaxed mb-5">
+                Maquetación con HTML5 semántico, diseño responsive personalizado con Tailwind CSS v4 y componentes interactivos accesibles en JavaScript puro.
+              </p>
+            </div>
+
+            <div class="border-t border-steel/15 dark:border-platinum/10 pt-4">
+              <p class="font-mono-tech text-[10px] uppercase tracking-widest text-steel/75 dark:text-digital mb-2.5">Herramientas clave</p>
+              <div id="skillTags" class="flex flex-wrap gap-2 text-xs font-mono-tech text-navy dark:text-platinum"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pestañas inferiores con barra de progreso automática -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-steel/15 dark:divide-platinum/10 border-t border-steel/15 dark:border-platinum/10 bg-[#F7F8F6] dark:bg-navy">
+          <button data-skill="0" type="button" class="skill-tab cursor-pointer text-left p-3.5 sm:px-4 relative overflow-hidden transition hover:bg-platinum/40 dark:hover:bg-navy-card">
+            <div class="absolute top-0 left-0 right-0 h-0.5 bg-steel/20 dark:bg-platinum/10" aria-hidden="true">
+              <div class="skill-bar h-full bg-navy dark:bg-platinum"></div>
+            </div>
+            <p class="font-mono-tech text-[10px] uppercase text-steel dark:text-digital">01</p>
+            <p class="text-xs font-semibold text-navy dark:text-white mt-0.5">Web &amp; Tailwind</p>
+          </button>
+
+          <button data-skill="1" type="button" class="skill-tab cursor-pointer text-left p-3.5 sm:px-4 relative overflow-hidden transition hover:bg-platinum/40 dark:hover:bg-navy-card">
+            <div class="absolute top-0 left-0 right-0 h-0.5 bg-steel/20 dark:bg-platinum/10" aria-hidden="true">
+              <div class="skill-bar h-full bg-navy dark:bg-platinum"></div>
+            </div>
+            <p class="font-mono-tech text-[10px] uppercase text-steel dark:text-digital">02</p>
+            <p class="text-xs font-semibold text-navy dark:text-white mt-0.5">C# / .NET</p>
+          </button>
+
+          <button data-skill="2" type="button" class="skill-tab cursor-pointer text-left p-3.5 sm:px-4 relative overflow-hidden transition hover:bg-platinum/40 dark:hover:bg-navy-card">
+            <div class="absolute top-0 left-0 right-0 h-0.5 bg-steel/20 dark:bg-platinum/10" aria-hidden="true">
+              <div class="skill-bar h-full bg-navy dark:bg-platinum"></div>
+            </div>
+            <p class="font-mono-tech text-[10px] uppercase text-steel dark:text-digital">03</p>
+            <p class="text-xs font-semibold text-navy dark:text-white mt-0.5">Excel VBA</p>
+          </button>
+
+          <button data-skill="3" type="button" class="skill-tab cursor-pointer text-left p-3.5 sm:px-4 relative overflow-hidden transition hover:bg-platinum/40 dark:hover:bg-navy-card">
+            <div class="absolute top-0 left-0 right-0 h-0.5 bg-steel/20 dark:bg-platinum/10" aria-hidden="true">
+              <div class="skill-bar h-full bg-navy dark:bg-platinum"></div>
+            </div>
+            <p class="font-mono-tech text-[10px] uppercase text-steel dark:text-digital">04</p>
+            <p class="text-xs font-semibold text-navy dark:text-white mt-0.5">Git &amp; Servidores</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cinta automovible de habilidades blandas (solo pantalla) -->
+      <div class="print:hidden mt-5 rounded-xl border border-steel/15 dark:border-platinum/10 bg-[#F7F8F6] dark:bg-navy overflow-hidden marquee-wrap py-3" aria-label="Habilidades blandas">
+        <div class="marquee-track items-center gap-8 font-mono-tech text-xs uppercase tracking-[0.18em] text-steel dark:text-digital">
+          <span>Trabajo en equipo</span><span class="opacity-40" aria-hidden="true">/</span>
+          <span>Comunicación efectiva</span><span class="opacity-40" aria-hidden="true">/</span>
+          <span>Resolución de problemas</span><span class="opacity-40" aria-hidden="true">/</span>
+          <span>Organización y gestión del tiempo</span><span class="opacity-40" aria-hidden="true">/</span>
+          <span>Metodología Kanban</span><span class="opacity-40" aria-hidden="true">/</span>
+          <!-- Duplicado para loop infinito -->
+          <span aria-hidden="true">Trabajo en equipo</span><span class="opacity-40" aria-hidden="true">/</span>
+          <span aria-hidden="true">Comunicación efectiva</span><span class="opacity-40" aria-hidden="true">/</span>
+          <span aria-hidden="true">Resolución de problemas</span><span class="opacity-40" aria-hidden="true">/</span>
+          <span aria-hidden="true">Organización y gestión del tiempo</span><span class="opacity-40" aria-hidden="true">/</span>
+          <span aria-hidden="true">Metodología Kanban</span><span class="opacity-40" aria-hidden="true">/</span>
+        </div>
+      </div>
+
+      <!-- Versión compacta exclusiva para Imprimir / PDF -->
+      <div class="hidden print:grid grid-cols-2 gap-6">
+        <div>
+          <h3 class="font-mono-tech text-xs uppercase tracking-widest text-steel mb-2">Técnicas</h3>
+          <p class="text-sm text-navy leading-relaxed">
+            HTML5 semántico, CSS3, Tailwind CSS v4, JavaScript, C# / .NET (Windows Forms), Excel VBA y automatización, Git y GitHub, Virtualización y administración de servidores.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-mono-tech text-xs uppercase tracking-widest text-steel mb-2">Blandas</h3>
+          <p class="text-sm text-navy leading-relaxed">
+            Trabajo en equipo, Comunicación efectiva, Resolución de problemas, Organización y gestión del tiempo.
+          </p>
         </div>
       </div>
     </section>

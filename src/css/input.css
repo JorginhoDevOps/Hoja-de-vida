@@ -41,10 +41,54 @@ html {
   html {
     scroll-behavior: auto;
   }
+  .marquee-track,
+  .progress-fill {
+    animation: none !important;
+  }
 }
 
 /*
-  4. ESTILOS DE IMPRESIÓN / EXPORTACIÓN A PDF (@media print)
+  4. ANIMACIONES DEL CARRUSEL DE HABILIDADES (@keyframes)
+*/
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 24s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes slide-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.progress-fill {
+  transform-origin: left;
+  animation: slide-progress 5s linear forwards;
+}
+
+.carousel-paused .progress-fill {
+  animation-play-state: paused;
+}
+
+/*
+  5. ESTILOS DE IMPRESIÓN / EXPORTACIÓN A PDF (@media print)
   Al presionar "Imprimir / PDF" el navegador genera un currículum limpio
   en fondo blanco, ocultando la navegación, la calculadora y el formulario.
 */
